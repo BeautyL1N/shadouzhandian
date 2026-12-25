@@ -1,351 +1,185 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="no-js">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>啥都沾点 · Minecraft 26.4 服务器</title>
-  <meta name="description" content="啥都沾点——一个 Minecraft 26.4 生存服务器。生存沾点，生电沾点，造景沾点，唠嗑也沾点。服务器地址：mc.beauty1in.top">
   <meta name="theme-color" content="#0b0e12">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="啥都沾点，Minecraft Java 版 26.4 Fabric 生存服务器。生存沾点，生电沾点，造景沾点，唠嗑也沾点。">
+  <title>啥都沾点 · Minecraft 生存服务器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2383543e' d='M0 0H16V16H0Z'/%3E%3Cpath fill='%238ef07a' d='M0 0H16V6H12V4H8V8H4V5H0Z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script defer src="script.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="啥都沾点 首页">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <polygon points="20,3 37,11 20,19 3,11" fill="#8ef07a"/>
-          <polygon points="3,11 20,19 20,37 3,29" fill="#8f623e"/>
-          <polygon points="37,11 20,19 20,37 37,29" fill="#6b472d"/>
-          <path d="M3 11 20 19l17-8M20 19v18" fill="none" stroke="#0b130e" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-        <span>啥都沾点</span>
-      </a>
-
-      <nav class="nav" id="site-nav" aria-label="主导航">
-        <a href="#about">这服有啥</a>
-        <a href="#server">服务器配置</a>
-        <a href="#join">怎么进服</a>
-        <a href="#log">更新</a>
+<body id="top">
+  <!-- 全部图标内嵌，离线也可以使用 -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="grass" viewBox="0 0 32 34">
+        <path fill="#925635" d="M1 9l15 8v16L1 25Z"/>
+        <path fill="#643924" d="M31 9l-15 8v16l15-8Z"/>
+        <path fill="#bb7650" d="M3 16l4 2v4l-4-2Zm8 9 4 2v4l-4-2Z"/>
+        <path fill="#48291d" d="M19 24l4-2v4l-4 2Zm8-6 3-2v4l-3 2Z"/>
+        <path fill="#64bd41" d="M1 9l15 8v7l-4-2v-2l-4-2v2l-3-2v-3l-4-2Z"/>
+        <path fill="#37833c" d="M31 9l-15 8v7l4-2v-3l3-1v2l4-2v-3l4-2Z"/>
+        <path fill="#98ef6e" d="M1 9l15-8 15 8-15 8Z"/>
+        <path fill="#6ed052" d="M5 9l5-3 5 3-5 3Zm10-5 3-2 4 2-3 2Zm1 8 6-3 4 2-6 3Z"/>
+        <path fill="#c4ff8b" d="M11 6l5-3 3 2-5 3Z"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/>
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="2" d="M6 4l13 8-13 8Z"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+      <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9ZM9 5V2m6 3V2M9 22v-3m6 3v-3M5 9H2m3 6H2m20 0h-3m3-6h-3"/></symbol>
+      <symbol id="chip" viewBox="0 0 24 24"><path d="M2 6h20v11H2zm3 11v2m4-2v2m6-2v2m4-2v2M6 10v3m4-3v3m4-3v3m4-3v3"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5"/></symbol>
+      <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1.6"/><rect x="2" y="14" width="20" height="7" rx="1.6"/><path d="M6 6.5h.7M6 17.5h.7"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">跳至正文</a>
+  <header>
+    <div id="progress"></div>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#grass"/></svg>啥都沾点</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#features">这服有啥</a><a href="#mods">模组清单</a><a href="#specs">服务器配置</a><a href="#join">怎么进服</a><a href="#updates">更新</a>
       </nav>
-
-      <a class="btn btn-small header-join" href="#join">加入服务器</a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn primary join-btn" href="#join"><svg class="icon"><use href="#play"/></svg>加入服务器</a>
+      <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="status-dot" aria-hidden="true"></span>MINECRAFT 26.4 · FABRIC · 正版</p>
-          <h1 class="hero-title reveal" aria-label="啥都沾点">
-            <span>啥</span><span>都</span><span>沾</span><span>点</span>
-          </h1>
-          <p class="hero-sub reveal">生存沾点 · 生电沾点 · 造景沾点 · 唠嗑也沾点</p>
-          <p class="hero-desc reveal">以原版生存为底，配上一套生电小工具。<br>不追求专精，但啥都能玩一点。</p>
-
-          <div class="ip-card reveal">
-            <div class="ip-card-text">
-              <span class="ip-label">服务器地址</span>
-              <code class="ip-code" id="hero-ip">mc.beauty1in.top</code>
-            </div>
-            <button class="btn btn-primary copy-btn" type="button" data-copy="mc.beauty1in.top">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
-              <span>复制地址</span>
-            </button>
-          </div>
-
-          <div class="hero-actions reveal">
-            <a class="btn btn-outline" href="#join">怎么进服 <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#server">看看配置 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <svg class="hero-art-svg" viewBox="0 0 560 560">
-            <defs>
-              <radialGradient id="aura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#8ef07a" stop-opacity=".34"/>
-                <stop offset="60%" stop-color="#8ef07a" stop-opacity=".06"/>
-                <stop offset="100%" stop-color="#8ef07a" stop-opacity="0"/>
-              </radialGradient>
-              <pattern id="dirtPat" width="40" height="40" patternUnits="userSpaceOnUse">
-                <rect width="40" height="40" fill="#7b5236"/>
-                <rect x="3" y="4" width="11" height="9" fill="#96663f"/>
-                <rect x="24" y="2" width="9" height="10" fill="#5c3d2a"/>
-                <rect x="16" y="22" width="13" height="10" fill="#8a5d3b"/>
-                <rect x="2" y="27" width="8" height="9" fill="#5c3d2a"/>
-                <rect x="35" y="24" width="5" height="7" fill="#96663f"/>
-                <rect x="8" y="16" width="5" height="5" fill="#a1714a"/>
-              </pattern>
-              <pattern id="topPat" width="48" height="48" patternUnits="userSpaceOnUse">
-                <rect width="48" height="48" fill="#7de46a"/>
-                <rect x="0" y="0" width="14" height="10" fill="#93f583"/>
-                <rect x="26" y="4" width="12" height="8" fill="#68d05c"/>
-                <rect x="14" y="20" width="12" height="9" fill="#8bf07a"/>
-                <rect x="36" y="30" width="9" height="9" fill="#5cc653"/>
-                <rect x="6" y="34" width="9" height="8" fill="#6dd761"/>
-              </pattern>
-              <filter id="blurBig" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="26"/>
-              </filter>
-              <filter id="torchGlow" x="-150%" y="-150%" width="400%" height="400%">
-                <feGaussianBlur stdDeviation="9"/>
-              </filter>
-            </defs>
-
-            <circle cx="280" cy="270" r="260" fill="url(#aura)"/>
-            <ellipse cx="280" cy="500" rx="190" ry="26" fill="#000" opacity=".55" filter="url(#blurBig)"/>
-
-            <g class="twinkles" fill="#8ef07a">
-              <rect class="twinkle t1" x="58" y="96" width="6" height="6"/>
-              <rect class="twinkle t2" x="500" y="128" width="7" height="7" fill="#b79cff"/>
-              <rect class="twinkle t3" x="86" y="430" width="5" height="5" fill="#e9bd6b"/>
-              <rect class="twinkle t4" x="470" y="410" width="6" height="6"/>
-              <rect class="twinkle t1" x="146" y="42" width="4" height="4" fill="#e9bd6b"/>
-              <rect class="twinkle t3" x="390" y="20" width="5" height="5" fill="#b79cff"/>
-            </g>
-
-            <!-- floating grass block -->
-            <g class="cube">
-              <polygon points="280,86 478,184 280,282 82,184" fill="url(#topPat)" stroke="#0b130e" stroke-width="4" stroke-linejoin="round"/>
-              <polygon points="82,184 280,282 280,480 82,382" fill="url(#dirtPat)" stroke="#0b130e" stroke-width="4" stroke-linejoin="round"/>
-              <polygon points="478,184 280,282 280,480 478,382" fill="url(#dirtPat)" stroke="#0b130e" stroke-width="4" stroke-linejoin="round"/>
-              <polygon points="478,184 280,282 280,480 478,382" fill="#000" opacity=".24"/>
-              <!-- grass fringe -->
-              <polygon points="82,184 280,282 280,306 82,208" fill="#5ac951" stroke="#0b130e" stroke-width="3" stroke-linejoin="round"/>
-              <polygon points="478,184 280,282 280,306 478,208" fill="#47aa42" stroke="#0b130e" stroke-width="3" stroke-linejoin="round"/>
-              <polygon points="97,212 97,236 110,242 110,218" fill="#5ac951" stroke="#0b130e" stroke-width="2"/>
-              <polygon points="150,238 150,263 166,271 166,246" fill="#5ac951" stroke="#0b130e" stroke-width="2"/>
-              <polygon points="442,210 442,234 426,242 426,218" fill="#47aa42" stroke="#0b130e" stroke-width="2"/>
-              <polygon points="392,236 392,260 374,269 374,245" fill="#47aa42" stroke="#0b130e" stroke-width="2"/>
-              <polygon points="280,86 478,184 280,282 82,184" fill="none" stroke="#0b130e" stroke-width="4" stroke-linejoin="round"/>
-            </g>
-
-            <!-- creeper face chip -->
-            <g class="creeper-chip" transform="translate(394 30) rotate(7)">
-              <rect width="100" height="100" rx="9" fill="#59c251" stroke="#0b130e" stroke-width="4"/>
-              <g fill="#0c1410">
-                <rect x="18" y="18" width="20" height="20"/>
-                <rect x="60" y="18" width="20" height="20"/>
-                <rect x="40" y="38" width="20" height="12"/>
-                <rect x="30" y="50" width="40" height="12"/>
-                <rect x="30" y="62" width="10" height="18"/>
-                <rect x="58" y="62" width="10" height="18"/>
+    <div class="hero">
+      <div class="wrap hero-layout">
+        <div class="lead">
+          <div class="eyebrow"><i></i>MINECRAFT 26.4 · FABRIC · 正版</div>
+          <h1><span>啥都沾点</span>
+            <!-- 为标题手绘的 16 格像素字 -->
+            <svg class="wordmark" viewBox="0 0 70 16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M0 3H5V14H0ZM1.6 5V12H3.4V5ZM9.5 0H12V1.3H13.5V2.5H15V3.5H16V5.5H14V4.5H12.5V3.3H11V2.1H10.5V3.3H9V4.5H7.5V5.5H5.5V3.5H6.5V2.5H8V1.3H9.5Z M9.7 4H11.7V5.4H14.2V7H11.7V8H16V9.6H5.5V8H9.7V7H7V5.4H9.7Z M6.5 10.5H15V16H6.5ZM8.5 12.1V14.4H13V12.1Z"/>
+              <path transform="translate(18)" fill-rule="evenodd" d="M3.2 0H5.2V1.8H7V3.5H5.2V5H6.3V4H7.2V2.5H8V.8H9.8V3H9V4.5H8V5H9.5V6.8H6.6V7.8H5.5V8.4H9V16H1.8V11H0V9H1.5V8H3V7H3.8V6.8H0V5H3.2V3.5H.8V1.8H3.2Z M3.7 10V11.4H7.1V10ZM3.7 13V14.4H7.1V13Z M10.3 .7H16V3H15.3V5H14.5V6.8H15.3V8.3H16V12.4H15V13.5H12.8V11.5H14V9H13.3V7.5H12.6V5.5H13.3V3.8H14V2.6H12.2V16H10.3Z"/>
+              <g fill="#8ef07a" fill-rule="evenodd">
+                <path transform="translate(36)" d="M.6 .5H3V1.5H4.3V3.7H2.2V2.7H.6Z M0 5H2.5V6H4V8.2H1.9V7.2H0ZM2.4 9H4.5V11.5H3.6V14H2.5V16H0V13.8H1.1V11.4H2.4ZM8.6 0H11V3H16V5H11V7.8H15.5V16H5V7.8H8.6ZM7.2 9.8V14H13.3V9.8Z"/>
+                <path transform="translate(54)" d="M6.6 0H9V1.6H15.5V3.5H9V5H14.5V11H1.5V5H6.6ZM3.7 6.8V9.2H12.3V6.8Z M1.4 12H3.6V14H2.6V16H0V14H1.4Z M5 12H7V14H7.6V16H5.4V14.5H5ZM9 12H11V13.5H11.8V16H9.6V14H9ZM13 12H15V13.6H16V16H13.8V14.3H13Z"/>
               </g>
-            </g>
-
-            <!-- redstone torch -->
-            <g class="torch" transform="translate(26 326) rotate(-12)">
-              <rect x="16" y="42" width="10" height="78" fill="#6a4b2d" stroke="#0b130e" stroke-width="3"/>
-              <rect x="8" y="14" width="26" height="30" rx="3" fill="#ff6a55" filter="url(#torchGlow)" opacity=".9"/>
-              <rect x="8" y="14" width="26" height="30" rx="3" fill="#ff6a55" stroke="#30100c" stroke-width="3"/>
-              <rect x="15" y="20" width="12" height="10" fill="#ffd4a3"/>
-            </g>
-
-            <g class="spark spark-a" fill="#e9bd6b">
-              <rect x="498" y="264" width="8" height="8"/>
-            </g>
-            <g class="spark spark-b" fill="#b79cff">
-              <rect x="40" y="262" width="6" height="6"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <div class="hero-scroll" aria-hidden="true"><span></span>往下看看</div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">01 / 这服有啥</p>
-          <h2>不专精，<em>但啥都沾点。</em></h2>
-          <p class="section-desc">一个以原版生存为底、沾了点红石、建筑和语音的 Minecraft 服务器。</p>
-        </header>
-
-        <div class="features">
-          <article class="feature reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 13v22L24 44 6 35V13Z"/><path d="M6 13 24 22l18-9M24 22v22"/></svg>
-            </div>
-            <span class="feature-no">01</span>
-            <h3>原版生存</h3>
-            <p>以原版生存为底，慢慢发育、一起探索。不魔改，不折腾。</p>
-            <p class="feature-tags"><span>原汁原味</span><span>慢慢玩</span></p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 10 27h12l-3 17 18-25H25Z"/></svg>
-            </div>
-            <span class="feature-no">02</span>
-            <h3>红石生电</h3>
-            <p>Carpet 等生电工具已经就位。红石机器、刷怪塔和各种奇奇怪怪的装置，随便你折腾。</p>
-            <p class="feature-tags"><span>Carpet</span><span>生电工具</span></p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 23 24 8l17 15"/><path d="M11 21v19h26V21"/><path d="M20 40V28h8v12"/></svg>
-            </div>
-            <span class="feature-no">03</span>
-            <h3>造景建筑</h3>
-            <p>从火柴盒到小聚落，想怎么盖就怎么盖。慢慢把一个世界填满。</p>
-            <p class="feature-tags"><span>想盖就盖</span><span>一起造景</span></p>
-          </article>
-
-          <article class="feature reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="22" rx="5"/><path d="M12 23a12 12 0 0 0 24 0M24 35v8M16 43h16"/></svg>
-            </div>
-            <span class="feature-no">04</span>
-            <h3>语音唠嗑</h3>
-            <p>内置 Simple Voice Chat。走近几格就能听见对方说话，边玩边聊。</p>
-            <p class="feature-tags"><span>Simple Voice Chat</span></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="server">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">02 / 服务器配置</p>
-          <h2>跑得动，<em>也稳得住。</em></h2>
-          <p class="section-desc">配置摆在这儿，不吹不黑。</p>
-        </header>
-
-        <div class="specs">
-          <article class="spec-card reveal">
-            <p class="spec-label">CPU</p>
-            <p class="spec-value">i3-12100F</p>
-            <p class="spec-note">Intel Core · 4 核 8 线程</p>
-          </article>
-          <article class="spec-card reveal">
-            <p class="spec-label">内存</p>
-            <p class="spec-value">16<small>GB</small></p>
-            <p class="spec-note">够用，管饱</p>
-          </article>
-          <article class="spec-card reveal">
-            <p class="spec-label">核心</p>
-            <p class="spec-value">26.4</p>
-            <p class="spec-note">Minecraft Java · Fabric</p>
-          </article>
-        </div>
-
-        <div class="mod-strip reveal">
-          <div class="mod-strip-head">
-            <p class="kicker">已装模组</p>
-            <span class="mod-meta">Fabric Loader 0.20.1</span>
+            </svg>
+          </h1>
+          <p class="pitch">不专精，但啥都沾点。</p>
+          <p class="intro">生存沾点，生电沾点，造景沾点，唠嗑也沾点。<br>以原版生存为底，加上生电、语音和全服点歌。<br class="narrow-break">不追求专精，但啥都能玩一点。</p>
+          <div class="address">
+            <svg class="icon"><use href="#server"/></svg>
+            <code>mc.beauty1in.top</code>
+            <button class="btn primary copy"><svg class="icon"><use href="#copy"/></svg><span>复制地址</span></button>
           </div>
-          <ul class="mod-list">
-            <li><strong>Carpet</strong><span>生电工具</span></li>
-            <li><strong>CarpetGUI</strong><span>规则可视化</span></li>
-            <li><strong>GCA</strong><span>生电扩展</span></li>
-            <li><strong>Fabric API</strong><span>前置</span></li>
-            <li><strong>Simple Voice Chat</strong><span>语音聊天</span></li>
+          <div class="actions">
+            <a class="btn ghost" href="#join">怎么进服 <svg class="icon down"><use href="#right"/></svg></a>
+            <a class="btn plain" href="#specs">看看配置 <svg class="icon"><use href="#right"/></svg></a>
+          </div>
+          <ul class="badges">
+            <li><svg class="icon"><use href="#layers"/></svg>9 个模组</li>
+            <li><svg class="icon"><use href="#box"/></svg>26.4 · Fabric</li>
+            <li><svg class="icon"><use href="#cpu"/></svg>i3-12100F · 16GB</li>
+            <li><svg class="icon"><use href="#shield"/></svg>正版验证</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="join">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">03 / 怎么进服</p>
-          <h2>三步，<em>进服。</em></h2>
-        </header>
-
-        <div class="join-card reveal">
-          <div class="join-card-text">
-            <span class="ip-label">服务器地址</span>
-            <code class="ip-large" id="join-ip">mc.beauty1in.top</code>
-          </div>
-          <button class="btn btn-primary copy-btn" type="button" data-copy="mc.beauty1in.top">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
-            <span>复制地址</span>
-          </button>
+        <div class="scene">
+          <svg id="land" viewBox="0 0 640 580" role="img" aria-label="夜空中漂浮的草方块小岛，岛上有苦力怕方块、红石火把和野花"></svg>
+          <div class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-no" aria-hidden="true">01</span>
-            <h3>打开游戏</h3>
-            <p>启动 <strong>Minecraft Java 版 26.4</strong>，进入主菜单。</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-no" aria-hidden="true">02</span>
-            <h3>添加服务器</h3>
-            <p>点击「多人游戏」→「添加服务器」，名字随便填。</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-no" aria-hidden="true">03</span>
-            <h3>输入地址</h3>
-            <p>服务器地址填 <code>mc.beauty1in.top</code>，然后加入。</p>
-          </li>
-        </ol>
-        <p class="join-note reveal">正版账号即可进入。</p>
+      </div>
+    </div>
+    <section id="features">
+      <div class="wrap">
+        <h2><span>01</span>这服有啥</h2>
+        <div class="grid feature-list">
+          <article class="card"><svg class="sprite" data-item="sword" aria-hidden="true"></svg>
+            <h3>原版生存</h3><p>从第一棵树开始，下矿、种田，找块喜欢的地方安家。</p></article>
+          <article class="card"><svg class="sprite" data-item="dust" aria-hidden="true"></svg>
+            <h3>红石生电</h3><p>用 Carpet、CarpetGUI 和 GCA 调试电路，搭起自动化农场。</p></article>
+          <article class="card"><svg class="sprite" data-item="house" aria-hidden="true"></svg>
+            <h3>造景建筑</h3><p>给小屋铺条石子路，或是把整座山谷建成自己的小镇。</p></article>
+          <article class="card"><svg class="sprite" data-item="mic" aria-hidden="true"></svg>
+            <h3>语音唠嗑</h3><p>装上 Simple Voice Chat，路过时打声招呼，边挖矿边聊。</p></article>
+          <article class="card"><svg class="sprite" data-item="note" aria-hidden="true"></svg>
+            <h3>全服点歌</h3><p>用 MoeMusic 点一首喜欢的歌，给大家的建造时间配乐。</p></article>
+        </div>
       </div>
     </section>
-
-    <section class="section section-alt" id="log">
+    <section id="mods">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">04 / 更新</p>
-          <h2>告示牌上的<em>更新。</em></h2>
-        </header>
-
+        <h2><span>02</span>模组清单</h2>
+        <div class="grid triples mod-list">
+          <div class="group">
+            <h3><i></i>生电</h3>
+            <article class="card mod"><h4>Carpet</h4><code>26.4.1</code><p>查看游戏运行情况，调试红石和自动化装置。</p></article>
+            <article class="card mod"><h4>CarpetGUI</h4><code>2.1.0+26.4</code><p>用图形界面查看和调整 Carpet 规则。</p></article>
+            <article class="card mod"><h4>GugleCarpetAddition</h4><code>v2.12.11+build.107</code><p>简称 GCA，为 Carpet 补充生电规则和实用指令。</p></article>
+          </div>
+          <div class="group">
+            <h3><i></i>玩法</h3>
+            <article class="card mod"><h4>Simple Voice Chat</h4><code>2.6.28+26.4.1</code><p>在游戏里和身边的玩家实时语音聊天。</p></article>
+            <article class="card mod"><h4>MoeMusic</h4><code>1.6.0+26.4</code><p>在游戏里点歌，和服里的伙伴一起听。</p></article>
+            <article class="card mod"><h4>MoeMusic - NCM Lite Source</h4><code>1.4.0</code><p>为 MoeMusic 提供网易云音乐音源支持。</p></article>
+          </div>
+          <div class="group">
+            <h3><i></i>前置</h3>
+            <article class="card mod"><h4>Fabric API</h4><code>0.170.1+26.4.1</code><p>为 Fabric 模组提供常用的基础接口。</p></article>
+            <article class="card mod"><h4>Fabric Language Kotlin</h4><code>1.14.4+kotlin.2.5.0</code><p>让使用 Kotlin 编写的模组在 Fabric 上运行。</p></article>
+            <article class="card mod"><h4>bad packets</h4><code>0.13.0</code><p>帮助模组在客户端和服务端之间传递数据。</p></article>
+          </div>
+        </div>
+        <p class="hint"><span aria-hidden="true">i</span>客户端可选安装 Simple Voice Chat（语音）、MoeMusic（点歌），不装也能进服。</p>
+      </div>
+    </section>
+    <section id="specs">
+      <div class="wrap">
+        <h2><span>03</span>服务器配置</h2>
+        <div class="grid triples specs">
+          <article class="card"><h3><svg class="icon"><use href="#cpu"/></svg>CPU</h3><strong>i3-12100F</strong><p>4 核 8 线程</p></article>
+          <article class="card"><h3><svg class="icon"><use href="#chip"/></svg>内存</h3><strong>16GB</strong><p>服务器内存</p></article>
+          <article class="card"><h3><svg class="icon"><use href="#box"/></svg>核心</h3><strong>26.4</strong><p>Minecraft Java · Fabric（Loader 0.20.1）</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="join">
+      <div class="wrap">
+        <h2><span>04</span>怎么进服</h2>
+        <div class="address large">
+          <div><small>服务器地址</small><code>mc.beauty1in.top</code></div>
+          <button class="btn primary copy"><svg class="icon"><use href="#copy"/></svg><span>复制地址</span></button>
+        </div>
+        <ol class="grid triples steps">
+          <li><div><h3>打开游戏</h3><p>启动 Minecraft Java 版 26.4。</p></div></li>
+          <li><div><h3>添加服务器</h3><p>选择「多人游戏」→「添加服务器」。</p></div></li>
+          <li><div><h3>填写地址并加入</h3><p>填入 <code>mc.beauty1in.top</code>，保存并加入。</p></div></li>
+        </ol>
+        <p class="hint"><svg class="icon"><use href="#shield"/></svg>正版账号即可进入</p>
+      </div>
+    </section>
+    <section id="updates">
+      <div class="wrap update-layout">
+        <h2><span>05</span>更新</h2>
         <ol class="timeline">
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <p class="tl-date">2026-12-26</p>
-              <h3>网站上线</h3>
-              <p>「啥都沾点」有了自己的门面。</p>
-            </div>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <p class="tl-date">2026-12-24</p>
-              <h3>服务器开张</h3>
-              <p>Minecraft 26.4 Fabric 生存服开服。</p>
-            </div>
-          </li>
+          <li><time datetime="2026-12-26">2026-12-26</time>模组上新</li>
+          <li><time datetime="2026-12-26">2026-12-26</time>网站上线</li>
+          <li><time datetime="2026-12-24">2026-12-24</time>服务器开张</li>
         </ol>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <polygon points="20,3 37,11 20,19 3,11" fill="#8ef07a"/>
-          <polygon points="3,11 20,19 20,37 3,29" fill="#8f623e"/>
-          <polygon points="37,11 20,19 20,37 37,29" fill="#6b472d"/>
-          <path d="M3 11 20 19l17-8M20 19v18" fill="none" stroke="#0b130e" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <p class="footer-name">啥都沾点</p>
-          <p class="footer-tag">不专精，但啥都沾点。</p>
-        </div>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#grass"/></svg>啥都沾点</a>
+        <code>mc.beauty1in.top</code>
+        <a href="#top">回到顶部 <svg class="icon up"><use href="#right"/></svg></a>
       </div>
-      <div class="footer-side">
-        <p class="footer-ip">mc.beauty1in.top</p>
-        <a href="#top">回到顶部 ↑</a>
-      </div>
+      <p>玩家自制的非官方展示页 · 与 Mojang / Microsoft 无关</p>
     </div>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
