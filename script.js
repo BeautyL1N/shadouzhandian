@@ -347,18 +347,7 @@ document.querySelectorAll('.copy').forEach(button=>{
   });
 });
 
-// 常用指令：切换分类、复制单条指令
-const cmdTabs=[...document.querySelectorAll('.cmd-tab')];
-cmdTabs.forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    cmdTabs.forEach(t=>{
-      const on=t===tab;
-      t.classList.toggle('is-active',on);
-      t.setAttribute('aria-selected',String(on));
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
-    });
-  });
-});
+// 常用指令：复制单条指令
 document.querySelectorAll('.cmd-copy').forEach(button=>{
   let timer;
   button.addEventListener('click',async()=>{

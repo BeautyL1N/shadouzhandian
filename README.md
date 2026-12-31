@@ -5,14 +5,14 @@ Minecraft Java 版 26.4 / Fabric 服务器「啥都沾点」的展示页。
 
 - 服务器地址：`mc.beauty1in.top`（默认端口 25565，不用写端口）
 - 版本：Minecraft Java 版 26.4 · Fabric Loader 0.20.1
-- 配置：CPU i3-12100F · 内存 16GB
+- 配置：CPU i3-12100 · 内存 16GB
 
 ## 页面内容
 
 - Hero：标题 + 地址卡（复制）+ 亮点徽章 + 像素风草方块插画
 - 01 这服有啥：原版生存 / 红石生电 / 造景建筑 / 语音唠嗑 / 全服点歌
 - 02 模组清单：11 个模组（生电 / 玩法 / 前置三组）
-- 03 常用指令：假人指令（Carpet，可切换）与传送指令（BlossomTpa），每条可一键复制
+- 03 常用指令：假人指令（Carpet）与传送指令（BlossomTpa）直接全部展示，每条可一键复制
 - 04 服务器配置、05 怎么进服（含 QQ 交流群 1106344151）、06 更新
 - 11 个模组：Carpet、CarpetGUI、GugleCarpetAddition、Simple Voice Chat、MoeMusic、
   MoeMusic - NCM Lite Source、BlossomTpa、Fabric API、Fabric Language Kotlin、bad packets、BlossomLib
