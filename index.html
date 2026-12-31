@@ -36,6 +36,7 @@
       <symbol id="chip" viewBox="0 0 24 24"><path d="M2 6h20v11H2zm3 11v2m4-2v2m6-2v2m4-2v2M6 10v3m4-3v3m4-3v3m4-3v3"/></symbol>
       <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5"/></symbol>
       <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1.6"/><rect x="2" y="14" width="20" height="7" rx="1.6"/><path d="M6 6.5h.7M6 17.5h.7"/></symbol>
+      <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 2v-5a8.5 8.5 0 0 1 5-15.5h4A8.5 8.5 0 0 1 21 12Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     </defs>
   </svg>
@@ -45,7 +46,7 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><svg aria-hidden="true"><use href="#grass"/></svg>啥都沾点</a>
       <nav id="nav" aria-label="主导航">
-        <a href="#features">这服有啥</a><a href="#mods">模组清单</a><a href="#specs">服务器配置</a><a href="#join">怎么进服</a><a href="#updates">更新</a>
+        <a href="#features">这服有啥</a><a href="#mods">模组清单</a><a href="#commands">常用指令</a><a href="#specs">服务器配置</a><a href="#join">怎么进服</a><a href="#updates">更新</a>
       </nav>
       <a class="btn primary join-btn" href="#join"><svg class="icon"><use href="#play"/></svg>加入服务器</a>
       <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -79,7 +80,7 @@
             <a class="btn plain" href="#specs">看看配置 <svg class="icon"><use href="#right"/></svg></a>
           </div>
           <ul class="badges">
-            <li><svg class="icon"><use href="#layers"/></svg>9 个模组</li>
+            <li><svg class="icon"><use href="#layers"/></svg>11 个模组</li>
             <li><svg class="icon"><use href="#box"/></svg>26.4 · Fabric</li>
             <li><svg class="icon"><use href="#cpu"/></svg>i3-12100F · 16GB</li>
             <li><svg class="icon"><use href="#shield"/></svg>正版验证</li>
@@ -123,20 +124,65 @@
             <article class="card mod"><h4>Simple Voice Chat</h4><code>2.6.28+26.4.1</code><p>在游戏里和身边的玩家实时语音聊天。</p></article>
             <article class="card mod"><h4>MoeMusic</h4><code>1.6.0+26.4</code><p>在游戏里点歌，和服里的伙伴一起听。</p></article>
             <article class="card mod"><h4>MoeMusic - NCM Lite Source</h4><code>1.4.0</code><p>为 MoeMusic 提供网易云音乐音源支持。</p></article>
+            <article class="card mod"><h4>BlossomTpa</h4><code>2.3.0</code><p>玩家传送：/tpa、/tpahere 发出请求，对方接受后就能传送。</p></article>
           </div>
           <div class="group">
             <h3><i></i>前置</h3>
             <article class="card mod"><h4>Fabric API</h4><code>0.170.1+26.4.1</code><p>为 Fabric 模组提供常用的基础接口。</p></article>
             <article class="card mod"><h4>Fabric Language Kotlin</h4><code>1.14.4+kotlin.2.5.0</code><p>让使用 Kotlin 编写的模组在 Fabric 上运行。</p></article>
             <article class="card mod"><h4>bad packets</h4><code>0.13.0</code><p>帮助模组在客户端和服务端之间传递数据。</p></article>
+            <article class="card mod"><h4>BlossomLib</h4><code>2.7.0</code><p>Blossom 系列模组的前置库，BlossomTpa 需要它。</p></article>
           </div>
         </div>
         <p class="hint"><span aria-hidden="true">i</span>客户端可选安装 Simple Voice Chat（语音）、MoeMusic（点歌），不装也能进服。</p>
       </div>
     </section>
+    <section id="commands">
+      <div class="wrap">
+        <h2><span>03</span>常用指令</h2>
+        <div class="cmd-board">
+          <div class="cmd-top">
+            <div class="cmd-tabs" role="tablist" aria-label="指令分类">
+              <button class="cmd-tab is-active" type="button" role="tab" id="tab-bot" aria-selected="true" aria-controls="panel-bot">假人指令 <i>Carpet</i></button>
+              <button class="cmd-tab" type="button" role="tab" id="tab-tpa" aria-selected="false" aria-controls="panel-tpa">传送指令 <i>BlossomTpa</i></button>
+            </div>
+            <span class="cmd-tip">点「复制」把指令带走</span>
+          </div>
+
+          <div class="cmd-panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot">
+            <ul class="cmd-list">
+              <li class="cmd-row"><code>/player &lt;名字&gt; spawn</code><span class="cmd-desc">在当前位置召唤一个假人</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player list</code><span class="cmd-desc">查看当前在线的假人</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; use continuous</code><span class="cmd-desc">持续使用手中的物品（右键）</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; use once</code><span class="cmd-desc">使用一次手中的物品</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; attack continuous</code><span class="cmd-desc">持续攻击 / 挖掘面前的方块</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; attack interval 20</code><span class="cmd-desc">每隔 20 刻（1 秒）攻击一次</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; move forward</code><span class="cmd-desc">向前走（可换 backward / left / right）</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; look at &lt;x&gt; &lt;y&gt; &lt;z&gt;</code><span class="cmd-desc">看向指定坐标</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; hotbar &lt;1-9&gt;</code><span class="cmd-desc">切换快捷栏槽位</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; jump</code><span class="cmd-desc">让假人跳一下</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; stop</code><span class="cmd-desc">停止当前动作</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/player &lt;名字&gt; remove</code><span class="cmd-desc">让假人下线（背包会保留）</span><button class="cmd-copy" type="button">复制</button></li>
+            </ul>
+            <p class="hint"><svg class="icon"><use href="#shield"/></svg>普通玩家就能用；右键点击假人可以打开它的背包</p>
+          </div>
+
+          <div class="cmd-panel" id="panel-tpa" role="tabpanel" aria-labelledby="tab-tpa" hidden>
+            <ul class="cmd-list">
+              <li class="cmd-row"><code>/tpa &lt;玩家名&gt;</code><span class="cmd-desc">请求传送到对方身边</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/tpahere &lt;玩家名&gt;</code><span class="cmd-desc">请求对方传送到你身边</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/tpaaccept [玩家名]</code><span class="cmd-desc">接受请求，可省略玩家名</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/tpadeny [玩家名]</code><span class="cmd-desc">拒绝请求，可省略玩家名</span><button class="cmd-copy" type="button">复制</button></li>
+              <li class="cmd-row"><code>/tpacancel [玩家名]</code><span class="cmd-desc">取消自己发出的请求</span><button class="cmd-copy" type="button">复制</button></li>
+            </ul>
+            <p class="hint"><svg class="icon"><use href="#shield"/></svg>BlossomTpa 是服务端模组，客户端不用装；默认所有人可用</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="specs">
       <div class="wrap">
-        <h2><span>03</span>服务器配置</h2>
+        <h2><span>04</span>服务器配置</h2>
         <div class="grid triples specs">
           <article class="card"><h3><svg class="icon"><use href="#cpu"/></svg>CPU</h3><strong>i3-12100F</strong><p>4 核 8 线程</p></article>
           <article class="card"><h3><svg class="icon"><use href="#chip"/></svg>内存</h3><strong>16GB</strong><p>服务器内存</p></article>
@@ -146,7 +192,7 @@
     </section>
     <section id="join">
       <div class="wrap">
-        <h2><span>04</span>怎么进服</h2>
+        <h2><span>05</span>怎么进服</h2>
         <div class="address large">
           <div><small>服务器地址</small><code>mc.beauty1in.top</code></div>
           <button class="btn primary copy"><svg class="icon"><use href="#copy"/></svg><span>复制地址</span></button>
@@ -157,12 +203,18 @@
           <li><div><h3>填写地址并加入</h3><p>填入 <code>mc.beauty1in.top</code>，保存并加入。</p></div></li>
         </ol>
         <p class="hint"><svg class="icon"><use href="#shield"/></svg>正版账号即可进入</p>
+        <div class="address qq-address">
+          <svg class="icon"><use href="#chat"/></svg>
+          <div class="qq-text"><small>QQ 交流群</small><code>1106344151</code></div>
+          <button class="btn primary copy" type="button"><svg class="icon"><use href="#copy"/></svg><span>复制群号</span></button>
+        </div>
       </div>
     </section>
     <section id="updates">
       <div class="wrap update-layout">
-        <h2><span>05</span>更新</h2>
+        <h2><span>06</span>更新</h2>
         <ol class="timeline">
+          <li><time datetime="2026-12-31">2026-12-31</time>新增 BlossomTpa 传送 · QQ 交流群</li>
           <li><time datetime="2026-12-26">2026-12-26</time>模组上新</li>
           <li><time datetime="2026-12-26">2026-12-26</time>网站上线</li>
           <li><time datetime="2026-12-24">2026-12-24</time>服务器开张</li>
@@ -177,7 +229,7 @@
         <code>mc.beauty1in.top</code>
         <a href="#top">回到顶部 <svg class="icon up"><use href="#right"/></svg></a>
       </div>
-      <p>玩家自制的非官方展示页 · 与 Mojang / Microsoft 无关</p>
+      <p>玩家自制的非官方展示页 · QQ 交流群 1106344151 · 与 Mojang / Microsoft 无关</p>
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>

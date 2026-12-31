@@ -334,12 +334,40 @@ async function copyAddress(code) {
 document.querySelectorAll('.copy').forEach(button=>{
   let timer;
   const label=button.querySelector('span');
+  const idle=label.textContent;
+  const address=button.closest('.address');
+  const isQQ=address.classList.contains('qq-address');
   button.addEventListener('click',async()=>{
-    const ok=await copyAddress(button.closest('.address').querySelector('code'));
+    const ok=await copyAddress(address.querySelector('code'));
     clearTimeout(timer);
     button.classList.toggle('copied',ok);
-    label.textContent=ok?'已复制 ✓':'复制地址';
-    notify(ok?'服务器地址已复制':'已选中地址，请按 Ctrl / ⌘ + C 或长按复制');
-    timer=setTimeout(()=>{button.classList.remove('copied');label.textContent='复制地址';},2100);
+    label.textContent=ok?'已复制 ✓':idle;
+    notify(ok?(isQQ?'QQ 群号已复制':'服务器地址已复制'):'已选中内容，请按 Ctrl / ⌘ + C 或长按复制');
+    timer=setTimeout(()=>{button.classList.remove('copied');label.textContent=idle;},2100);
+  });
+});
+
+// 常用指令：切换分类、复制单条指令
+const cmdTabs=[...document.querySelectorAll('.cmd-tab')];
+cmdTabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    cmdTabs.forEach(t=>{
+      const on=t===tab;
+      t.classList.toggle('is-active',on);
+      t.setAttribute('aria-selected',String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  });
+});
+document.querySelectorAll('.cmd-copy').forEach(button=>{
+  let timer;
+  button.addEventListener('click',async()=>{
+    const code=button.parentElement.querySelector('code');
+    const ok=await copyAddress(code);
+    clearTimeout(timer);
+    button.classList.toggle('copied',ok);
+    button.textContent=ok?'已复制 ✓':'复制';
+    notify(ok?'已复制：'+code.textContent.trim():'已选中指令，请按 Ctrl / ⌘ + C 或长按复制');
+    timer=setTimeout(()=>{button.classList.remove('copied');button.textContent='复制';},2100);
   });
 });
